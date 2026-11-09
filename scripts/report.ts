@@ -1,0 +1,6 @@
+import {writeFile,mkdir} from 'node:fs/promises';
+import {snapshot} from '../lib/data';import {officialSnapshot,snapshotTime} from '../lib/official';
+import {demoFacilities,demoOrigin,demoTime,demoWeather} from '../lib/demo';import {evaluate} from '../lib/engine';
+const group=(values:string[])=>values.reduce<Record<string,number>>((a,v)=>{a[v]=(a[v]||0)+1;return a},{});
+const report={generatedAt:new Date().toISOString(),officialSnapshotTime:snapshotTime,csvRows:snapshot.length,officialRows:officialSnapshot.facilities.length,seoulAddressRows:officialSnapshot.facilities.filter(f=>f.address.startsWith('서울')).length,join:officialSnapshot.report,sourceSpaceCounts:group(snapshot.map(f=>f.space)),unmappedTypes:group(officialSnapshot.facilities.filter(f=>!f.sports.length).map(f=>f.type)),missingCoordinates:officialSnapshot.facilities.filter(f=>!f.point).length,verifiedCurrentPublicSchedules:officialSnapshot.facilities.filter(f=>f.schedule?.publicAccess===true).length,scenarios:Object.fromEntries(['clear','heat','rain'].map(sc=>[sc,{weather:demoWeather(sc),statuses:group(demoFacilities.map(f=>evaluate(f,demoOrigin,[],new Date(demoTime),demoWeather(sc)).status))}]))};
+await mkdir('reports',{recursive:true});await writeFile('reports/data-quality.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));

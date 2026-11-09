@@ -1,0 +1,88 @@
+{
+  "generatedAt": "2026-11-09T11:13:37.470Z",
+  "officialSnapshotTime": "2026-11-09T09:53:32.717Z",
+  "csvRows": 829,
+  "officialRows": 897,
+  "seoulAddressRows": 893,
+  "join": {
+    "matched": 829,
+    "unmatched": 68,
+    "duplicateIds": [],
+    "conflicts": [],
+    "missingSpace": 68,
+    "csvOnly": 0
+  },
+  "sourceSpaceCounts": {
+    "indoor": 337,
+    "mixed": 69,
+    "outdoor": 423
+  },
+  "unmappedTypes": {
+    "초등학교": 45,
+    "생활체육관": 164,
+    "기타": 97,
+    "중학교": 22,
+    "고등학교": 12,
+    "구기체육관": 5
+  },
+  "missingCoordinates": 897,
+  "verifiedCurrentPublicSchedules": 0,
+  "scenarios": {
+    "clear": {
+      "weather": {
+        "temperature": 25,
+        "humidity": 50,
+        "apparent": 24.648561677761535,
+        "pty": 0,
+        "rain": 0,
+        "observedAt": "2026-08-12T05:00:00.000Z",
+        "receivedAt": "2026-08-12T05:00:00.000Z",
+        "synthetic": true,
+        "formula": "기상청 여름 체감온도 (+3.0), 기존 분석 동일성 미확인"
+      },
+      "statuses": {
+        "recommended": 6,
+        "closed": 1,
+        "unknown": 1
+      }
+    },
+    "heat": {
+      "weather": {
+        "temperature": 34,
+        "humidity": 70,
+        "apparent": 35.361701926685576,
+        "pty": 0,
+        "rain": 0,
+        "observedAt": "2026-08-12T05:00:00.000Z",
+        "receivedAt": "2026-08-12T05:00:00.000Z",
+        "synthetic": true,
+        "formula": "기상청 여름 체감온도 (+3.0), 기존 분석 동일성 미확인"
+      },
+      "statuses": {
+        "recommended": 3,
+        "weather": 3,
+        "closed": 1,
+        "unknown": 1
+      }
+    },
+    "rain": {
+      "weather": {
+        "temperature": 26,
+        "humidity": 90,
+        "apparent": 28.711050670032073,
+        "pty": 1,
+        "rain": 2,
+        "observedAt": "2026-08-12T05:00:00.000Z",
+        "receivedAt": "2026-08-12T05:00:00.000Z",
+        "synthetic": true,
+        "formula": "기상청 여름 체감온도 (+3.0), 기존 분석 동일성 미확인"
+      },
+      "statuses": {
+        "recommended": 3,
+        "weather": 3,
+        "closed": 1,
+        "unknown": 1
+      }
+    }
+  }
+}
