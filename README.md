@@ -1,44 +1,64 @@
 # 서울 건강지도
 
-Next.js + TypeScript로 구현한 서울 공공체육시설 검색·날씨 추천 시연 앱입니다. Next.js 정적 출력과 서버 API를 하나의 Cloudflare Worker로 묶으며, 로컬 개발에서는 Next.js와 API 서버를 함께 실행합니다.
+Next.js + TypeScript 시설 검색 앱. 지도는 **Leaflet + OpenStreetMap**, 주소 검색은 **Photon**입니다. 카카오 키·가입·도메인 등록은 필요하지 않습니다.
 
-## 현재 작동 범위
+## 주소를 입력해 검색하기
 
-- 서울시 공식 Sheet 저장본 **897건** 중 서울 주소 **893건**을 탐색할 수 있습니다. 시설명·주소·종류·요금·연락처·운영시간 원문·공식 링크를 보존합니다. 사용자 CSV 829건은 ID로 결합해 실내외만 보완합니다.
-- 서울시 `facilities` 공식 API의 공개 sample 5건은 실제 응답으로 검증했습니다. 전체 인증키 호출·카카오 지도와 지오코딩·기상청 실황 호출은 키 없이 완료했다고 주장하지 않습니다.
-- 기본은 실시간 모드입니다. 키가 없으면 명시적인 오류를 표시합니다. ‘시연 모드’를 사용자가 선택하면 **실제 시설과 무관한 가상 시설 8곳**과 가상 날씨로 추천 엔진을 시연합니다. 공식 저장본과 가상 예제는 섞이지 않습니다.
-- 실제 시설의 좌표와 현재 일반인 이용시간이 검증되지 않았으므로 현재 저장본의 실제 시설은 ‘확인 필요’입니다. 과거 운영시간이나 구청 중심점으로 추천값을 만들지 않습니다.
+1. 실시간 모드에서 서울 주소 또는 건물명을 입력하고 검색 버튼을 누릅니다.
+2. 검색된 주소·좌표를 확인하고 결과를 선택합니다. 자동완성이나 고정 출발점은 사용하지 않습니다.
+3. 관심 종목을 선택하고 ‘시설 찾기’를 누릅니다. 해당 시설을 출발점으로부터 직선거리순으로 표시합니다.
+4. 카드 또는 지도 마커를 눌러 운영 원문·추천 판단을 확인합니다.
+
+OSM에 없는 주소는 검색되지 않을 수 있습니다. 도로명·건물번호가 입력되었을 때 다른 건물은 제안하지 않습니다. 이때 건물명으로 재검색할 수 있습니다. 지역·도로 중심점은 상세 주소와 구분하여 표시합니다.
+
+## 현재 데이터 범위
+
+- 공식 시설 저장본: 서울 893곳. 서울시 생활체육포털 공개 좌표와 ID·이름·주소를 대조해 **726곳 연결**, 167곳 미확인 유지.
+- 시설 위치와 현재 운영 가능 여부는 별개입니다. 일반인 이용시간·적용기간·공휴일 규칙이 미검증이면 ‘확인 필요’입니다.
+- 서울시 키가 없으면 저장본임을 표시하고 실제 시설 검색을 제공합니다. 추천이 0곳이면 확인 필요 목록도 자동 표시합니다.
+- 실제 기상청 실황은 키가 필요합니다. 키 없이 실제 날씨나 현재 이용 가능 여부를 생성하지 않습니다.
+- 기존 가상 예제 8곳과 가상 날씨의 시연 모드는 실제 시설 검색과 분리되어 있습니다.
 
 ## 로컬 실행
 
-Node.js 24.22.1, pnpm 11.25.0, Next.js 16.4.5, React 19.3.1, TypeScript 7.0.2에서 설치·타입 검사·빌드를 확인했습니다. 정확한 전체 의존성은 `pnpm-lock.yaml`에 고정되어 있습니다.
+Node.js 24, pnpm 11.25.0 사용. 의존성은 pnpm-lock.yaml에 고정합니다.
 
 ```sh
 pnpm install --frozen-lockfile
-# .env.example을 .env.local로 복사하고 필요한 키를 본인 환경에 입력
 pnpm dev
 # http://127.0.0.1:3000
 pnpm test
 pnpm typecheck
 pnpm build
+node scripts/smoke-worker.mjs
 ```
 
-개발 API 서버는 127.0.0.1:8787입니다. Next.js의 개발 rewrite가 `/api/*`를 연결합니다. 운영 환경에서는 `dist/server/index.js`가 정적 파일과 API를 함께 제공합니다. `out/`만 정적 호스팅하면 API는 작동하지 않습니다. 개발 중 생성된 로컬 캐시는 `work/local-cache/`이며 Git에 포함하지 않습니다.
+개발 시 API 서버는 8787 포트이고 Next.js가 /api 경로를 전달합니다. Sites에서는 정적 출력과 서버 API를 합친 dist/server/index.js Worker를 배포합니다. out 폴더만 배포하면 주소 검색 API는 동작하지 않습니다. Vercel 이전 시에는 이 Worker API를 Vercel 서버 함수로 옮겨야 하며 현재는 Vercel 배포 완료 상태가 아닙니다.
 
-## API 키 설정
+## 환경변수
 
-키를 채팅·소스·저장소에 붙여넣지 마세요. 로컬은 `.env.local`, Sites 운영 환경은 비밀 환경변수 설정을 사용합니다.
+비밀키는 .env.local 또는 배포 환경의 비밀값으로 설정합니다. 채팅·소스·저장소에 넣지 마세요.
 
-| 변수 | 설정 |
+| 변수 | 용도 |
 |---|---|
-| `SEOUL_API_KEY` | 서울 열린데이터광장 인증키. 데이터셋 OA-21779, 서비스 `facilities`. 공개 sample는 1~5행만 제공하므로 전체 조회에는 본인 키 필요 |
-| `KAKAO_REST_KEY` | 카카오 Developers 앱의 Local API REST 키. 서버 주소 검색과 시설 지오코딩용 |
-| `KAKAO_JS_KEY` | 카카오 지도 JavaScript 키. 공개 키이며 Web 플랫폼에 로컬/배포 도메인을 정확히 등록하고 도메인 제한 적용 |
-| `KMA_AUTH_KEY` | 기상청 API허브 초단기실황 활용 권한이 있는 authKey. 공공데이터포털 serviceKey와 다름 |
+| KMA_AUTH_KEY | 기상청 API허브 초단기실황 authKey. 실제 날씨용 |
+| SEOUL_API_KEY | 서울 열린데이터광장 facilities 전체 최신 동기화. 없으면 공식 저장본 탐색 |
+| PHOTON_URL | 선택. 기본 https://photon.komoot.io/api/ — 인증키 없음 |
+| OSM_TILE_URL | 선택. 기본 https://tile.openstreetmap.org/{z}/{x}/{y}.png — 인증키 없음 |
 
-서울 공식 페이지에서 확인한 HTTPS 샘플 프록시를 사용해 `http://openapi.seoul.go.kr:8088/{key}/json/facilities/{start}/{end}/`를 서버에서 요청합니다. 공개 sample 프록시 실응답은 검증했으며 **사용자 키를 넣은 전체 응답 검증은 남아 있습니다**. 실패·빈 응답·총계 불일치·중복 ID는 정상본을 덮어쓰지 않습니다.
+카카오 관련 환경변수는 더 이상 읽지 않습니다. 기존 비밀키가 배포 환경에 남아 있어도 사용하지 않습니다. /api/config는 공개 지도 URL과 설정 여부만 제공합니다.
 
-`config/seoul-api.json`에 실제 확인한 필드명이 있습니다. 운영시간은 FT_WD_TIME·FT_WE_TIME·FT_INFO_TIME 원문을 유지합니다. 키·원격 응답 원문·요청 URL은 API 응답과 로그로 노출하지 않습니다. 공개 `/api/config`에는 지도용 공개 키와 설정 여부만 반환합니다.
+## 무료 서비스 이용 범위
+
+Photon은 소규모 사용을 허용하는 공개 서버이며 가용성 보장은 없습니다. 버튼 검색만 허용하고, 런타임당 단일 요청·2초 간격, 동일 요청 합치기, 메모리 캐시 5분, 사용자별 분당 제한을 적용했습니다. 현재 owner-only 발표 사이트 범위를 넘어 다중 사용자에게 공개할 때에는 전체 인스턴스 호출량 제한과 공급자 조건을 다시 확인해야 합니다. 사용자 주소는 영구 저장하지 않습니다.
+
+OSM 타일은 정상 브라우저 캐시·Referer를 사용하고 지도에 출처를 표시합니다. 타일 대량 다운로드·오프라인 저장·선다운로드 기능은 없습니다. 지도·검색 무료 서버의 장애 시 유료 서비스로 자동 전환하지 않습니다.
+
+- [Photon 정책 및 문서](https://github.com/komoot/photon)
+- [OSM 타일 이용 정책](https://operations.osmfoundation.org/policies/tiles/)
+- [전환 검증 보고서](reports/osm-migration.md)
+
+시설 좌표 갱신은 명시적으로 node scripts/import-locations.mjs를 실행합니다. 방문자의 주소 검색 중 시설 목록 전체를 지오코딩하지 않습니다.
 
 ## 운영정보와 보완
 
@@ -48,7 +68,7 @@ pnpm build
 
 현재 `data/facility-overrides.json`은 빈 배열입니다. 출처를 확인한 후 `lib/operations.ts`의 `Override` 형식으로 ID, source, verifiedAt, validFrom, validTo, reason과 schedule/sports/sportSpaces/point를 넣을 수 있습니다. 중복 보완값, 출처·확인일 누락, 기간 외 값은 적용하지 않습니다. 실제 일반인 이용시간·2026 공휴일·대체공휴일·임시공휴일을 검증한 보완자료가 필요합니다. 지금은 임의 달력으로 채우지 않았습니다.
 
-지오코딩은 서버에서 한 번 수행하고 결과를 캐시합니다. 여러 후보, 주소 불일치, 서울 밖 좌표는 자동 채택하지 않습니다. 무응답에 행정동·구청 좌표를 대입하지 않습니다. 경계 개요는 KOSTAT 2013 자료로, 최신 경계 대조가 남아 있습니다.
+시설 위치는 서울시 생활체육포털 좌표를 ID·이름·주소로 결합합니다. 주소 불일치·이름 변경·서울 밖 좌표는 자동 채택하지 않습니다. 미확인 시설에 구청 좌표를 대입하지 않습니다. 경계 개요는 KOSTAT 2013 자료로, 최신 경계 대조가 남아 있습니다.
 
 ## 체감온도와 추천 기준
 
@@ -77,9 +97,9 @@ Haversine 직선거리로 **전체 후보 판단 후** 정렬합니다. 반올�
 
 ## 배포·저장소
 
-`.openai/hosting.json`의 기존 project_id를 재사용합니다. `r2: HEALTH_CACHE`로 Sites가 제공하는 R2를 서버 캐시로 사용합니다. 임시 파일은 운영 영구 저장소로 사용하지 않습니다. 별도 Cloudflare 배포 시에도 HEALTH_CACHE R2 binding과 HTTPS 도메인을 설정하세요. 지도 도메인 등록 후 키 연결 확인, 실제 위치 권한 허용·거부·시간초과 실기기 테스트가 필요합니다.
+`.openai/hosting.json`의 기존 project_id를 재사용합니다. `r2: HEALTH_CACHE`로 Sites가 제공하는 R2를 서버 캐시로 사용합니다. 임시 파일은 운영 영구 저장소로 사용하지 않습니다. 별도 Cloudflare 배포 시에도 HEALTH_CACHE R2 binding과 HTTPS 도메인을 설정하세요. 기상청·서울시 API 키 연결과 실제 위치 권한 허용·거부·시간초과 실기기 테스트는 별도 확인이 필요합니다.
 
-현재 UI는 Noto Sans KR 외부 폰트가 실패해도 시스템 글꼴로 표시됩니다. 지도 키가 없으면 행정구역 개요와 목록은 작동하지만 **실제 카카오 배경지도는 미연결**이라고 표시합니다.
+현재 UI는 Noto Sans KR 외부 폰트가 실패해도 시스템 글꼴로 표시됩니다. 지도 키 없이 OpenStreetMap 배경지도가 표시됩니다. 타일 연결 실패 시 실패 안내와 시설 목록을 제공합니다.
 
 ## 검증 자료
 
@@ -89,6 +109,6 @@ Haversine 직선거리로 **전체 후보 판단 후** 정렬합니다. 반올�
 - `data/evidence/seoul-sample.json`: 공개 sample 실제 응답(비밀키 없음)
 - `tests/`: 엔진·파서·서버 API·캐시 회귀 테스트. 서버 외부 API 테스트는 명시적인 모의 응답입니다.
 
-공식 자료: [서울시 데이터](https://data.seoul.go.kr/dataList/OA-21779/A/1/datasetView.do), [기상청 API허브](https://apihub.kma.go.kr/apiList.do?seqApi=10), [기상청 체감온도](https://data.kma.go.kr/climate/windChill/selectWindChillChart.do), [카카오 Local](https://developers.kakao.com/docs/latest/ko/local/dev-guide), [카카오 지도](https://apis.map.kakao.com/web/guide/).
+공식 자료: [서울시 데이터](https://data.seoul.go.kr/dataList/OA-21779/A/1/datasetView.do), [기상청 API허브](https://apihub.kma.go.kr/apiList.do?seqApi=10), [기상청 체감온도](https://data.kma.go.kr/climate/windChill/selectWindChillChart.do).
 
 경계: [southkorea/seoul-maps](https://github.com/southkorea/seoul-maps), KOSTAT 2013, Apache-2.0, Lucy Park. 디자인은 [대회 참고 사이트](https://uosdatahackathon.kr/)를 직접 열어 밝은 배경·보라 강조·둥근 카드 구성을 참고했으며 로고·주최기관 표시는 복제하지 않았습니다.
