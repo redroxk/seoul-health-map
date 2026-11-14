@@ -7,3 +7,6 @@ dist/
 .sites-runtime/
 *.tsbuildinfo
 work/
+
+.next-build/
+.next-dev/

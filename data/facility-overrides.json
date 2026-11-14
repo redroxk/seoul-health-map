@@ -1,1 +1,16 @@
-[]
+[
+  {
+    "id": "1091",
+    "expectedName": "간데메공원 농구장",
+    "expectedAddress": "서울특별시 동대문구 서울시립대로2길 59",
+    "source": "https://www.openstreetmap.org/way/40484059",
+    "verifiedAt": "2026-11-14",
+    "validFrom": "2026-11-14",
+    "validTo": "2027-11-14",
+    "reason": "동대문구 공식 안내로 공원 내 농구장 존재 확인. OSM 간데메공원 대표좌표 사용 · 코트 정확 위치가 아니며 직선거리는 공원 기준",
+    "point": {
+      "lat": 37.5733463,
+      "lng": 127.0487673
+    }
+  }
+]
