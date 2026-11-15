@@ -4,7 +4,7 @@ import {winterApparentTemperature,weatherDecision,operating} from '../lib/engine
 import {officialSchedule} from '../lib/operations';
 import {parseWeather} from '../lib/weather';
 function weather(date:string,t:string,wind:string,rh='70'){
- return parseWeather({response:{header:{resultCode:'00'},body:{items:{item:Object.entries({T1H:t,WSD:wind,REH:rh,PTY:'1',RN1:'2'}).map(([category,obsrValue])=>({category,obsrValue,baseDate:date,baseTime:'1200'}))}}}});
+ return parseWeather({response:{header:{resultCode:'00'},body:{items:{item:Object.entries({T1H:t,WSD:wind,REH:rh,PTY:'0',RN1:'0'}).map(([category,obsrValue])=>({category,obsrValue,baseDate:date,baseTime:'1200'}))}}}});
 }
 test('겨울 풍속 단위 환산 및 적용 범위',()=>{
  // KMA published table: −10℃, 8.3m/s → rounded −20℃.
