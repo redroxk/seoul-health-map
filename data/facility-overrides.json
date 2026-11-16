@@ -12,5 +12,439 @@
       "lat": 37.5733463,
       "lng": 127.0487673
     }
+  },
+  {
+    "id": "678",
+    "expectedName": "공릉동근린공원 다목적구장",
+    "expectedAddress": "서울특별시 노원구 공릉동 63-1",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=678",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 노원구 공릉동 63-1 일원 · 공식 표기: 공릉동근린공원 농구장",
+    "point": {
+      "lat": 37.6207123058265,
+      "lng": 127.087226056252
+    }
+  },
+  {
+    "id": "715",
+    "expectedName": "어린이대공원 테니스장",
+    "expectedAddress": "서울특별시 광진구 능동 18",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=715",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 광진구 능동로 216",
+    "point": {
+      "lat": 37.5520117940291,
+      "lng": 127.078770241307
+    }
+  },
+  {
+    "id": "796",
+    "expectedName": "강동청소년회관 수영장",
+    "expectedAddress": "서울특별시 강동구 양재대로138길 41",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=796",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 강동구 양재대로138길 41",
+    "point": {
+      "lat": 37.5497573716985,
+      "lng": 127.146232700283
+    }
+  },
+  {
+    "id": "797",
+    "expectedName": "강일테니스장",
+    "expectedAddress": "서울특별시 강동구 강일동 157-2",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=797",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 강동구 가래여울길 71",
+    "point": {
+      "lat": 37.573832421511,
+      "lng": 127.163871435078
+    }
+  },
+  {
+    "id": "846",
+    "expectedName": "당고개풋살장",
+    "expectedAddress": "서울특별시 노원구 상계34동 산 158-1",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=846",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 노원구 상계34동 산 158-1",
+    "point": {
+      "lat": 37.6758701069494,
+      "lng": 127.088353072647
+    }
+  },
+  {
+    "id": "875",
+    "expectedName": "노량진근린공원 배드민턴장",
+    "expectedAddress": "서울특별시 동작구 노량진동 325-2",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=875",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 동작구 여의대방로36길 71",
+    "point": {
+      "lat": 37.5077517549189,
+      "lng": 126.92673614059
+    }
+  },
+  {
+    "id": "878",
+    "expectedName": "살곶이체육공원 축구장",
+    "expectedAddress": "서울특별시 성동구 사근동길 16-18",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=878",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 성동구 사근동 102-16",
+    "point": {
+      "lat": 37.5540897525056,
+      "lng": 127.05005578013
+    }
+  },
+  {
+    "id": "894",
+    "expectedName": "진관동 풋살경기장",
+    "expectedAddress": "서울특별시 은평구 진관동 246-20",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=894",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 은평구 진관동 246-20 진관배수지 내 · 공식 표기: 진관체육공원 풋살경기장",
+    "point": {
+      "lat": 37.6300285338085,
+      "lng": 126.916546706748
+    }
+  },
+  {
+    "id": "910",
+    "expectedName": "망원동 배드민턴장",
+    "expectedAddress": "서울특별시 동교로1길 73",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=910",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 동교로1길 73",
+    "point": {
+      "lat": 37.5536157968429,
+      "lng": 126.899669645973
+    }
+  },
+  {
+    "id": "919",
+    "expectedName": "월드컵공원 축구장",
+    "expectedAddress": "서울특별시 마포구 월드컵북로 502-36",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=919",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 마포구 월드컵로 365",
+    "point": {
+      "lat": 37.5724631455195,
+      "lng": 126.887048256286
+    }
+  },
+  {
+    "id": "987",
+    "expectedName": "잠실종합운동장 야구장",
+    "expectedAddress": "서울특별시 송파구 올림픽로 19-2",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=987",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 송파구 올림픽로 25 서울종합운동장",
+    "point": {
+      "lat": 37.5161987797456,
+      "lng": 127.075940589715
+    }
+  },
+  {
+    "id": "1029",
+    "expectedName": "뚝섬유수지체육공원 축구장",
+    "expectedAddress": "서울특별시 성동구 성수동1가 685-61",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1029",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 성동구 성수동1가 685-61",
+    "point": {
+      "lat": 37.5495106860685,
+      "lng": 127.039656306825
+    }
+  },
+  {
+    "id": "1035",
+    "expectedName": "살곶이체육공원 인라인스케이트장",
+    "expectedAddress": "서울특별시 성동구 사근동길 16-18",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1035",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 성동구 사근동 102-16",
+    "point": {
+      "lat": 37.5540897525056,
+      "lng": 127.05005578013
+    }
+  },
+  {
+    "id": "1057",
+    "expectedName": "육사야구장",
+    "expectedAddress": "서울특별시 노원구 공릉동 25-5",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1057",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 노원구 공릉동 25-5 외 3필지",
+    "point": {
+      "lat": 37.628969360154,
+      "lng": 127.09784504493
+    }
+  },
+  {
+    "id": "1160",
+    "expectedName": "석호정 국궁장",
+    "expectedAddress": "서울특별시 중구 장충동2가 산14-21",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1160",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 중구 남산공원길 372 남산국립극장 뒷편",
+    "point": {
+      "lat": 37.5544572477008,
+      "lng": 126.999752153623
+    }
+  },
+  {
+    "id": "1248",
+    "expectedName": "도림2동유수지내체육시설 농구장",
+    "expectedAddress": "서울특별시 영등포구 대방천로 29-18",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1248",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 영등포구 도신로15길 11 도림2동 유수지 · 공식 표기: 도림2유수지 체육시설 농구장",
+    "point": {
+      "lat": 37.5062038596059,
+      "lng": 126.897577918044
+    }
+  },
+  {
+    "id": "1249",
+    "expectedName": "도림2동유수지내체육시설 족구장",
+    "expectedAddress": "서울특별시 영등포구 대방천로 29-18",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1249",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 영등포구 도신로15길 11 도림2동 유수지 · 공식 표기: 도림2유수지 체육시설 족구장",
+    "point": {
+      "lat": 37.5062038596059,
+      "lng": 126.897577918044
+    }
+  },
+  {
+    "id": "1376",
+    "expectedName": "강서다목적체육관",
+    "expectedAddress": "서울특별시 강서구 초록마을로5길 43",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1376",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 강서구 등촌로13자길 20",
+    "point": {
+      "lat": 37.5397048814533,
+      "lng": 126.855852024845
+    }
+  },
+  {
+    "id": "1394",
+    "expectedName": "원효로다목적체육관",
+    "expectedAddress": "서울특별시 용산구 청파로 83",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1394",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 원효로3가 51-26",
+    "point": {
+      "lat": 37.5330676756862,
+      "lng": 126.957147950336
+    }
+  },
+  {
+    "id": "1395",
+    "expectedName": "한강로피트니스센터",
+    "expectedAddress": "서울특별시 용산구 서빙고로 17",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1395",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 용산구 한강로3가 63-70 지하 1층 한강로피트니스센터",
+    "point": {
+      "lat": 37.5269056148241,
+      "lng": 126.966566172294
+    }
+  },
+  {
+    "id": "1506",
+    "expectedName": "강일테니스장 내 족구장",
+    "expectedAddress": "서울특별시 강동구 아리수로93가길 34",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1506",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 강동구 가래여울길 71",
+    "point": {
+      "lat": 37.573832421511,
+      "lng": 127.163871435078
+    }
+  },
+  {
+    "id": "1528",
+    "expectedName": "삼선어린이공원 배드민턴장",
+    "expectedAddress": "서울특별시 성북구 삼선교로10다길 61",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1528",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 성북구 삼선교로4길 147",
+    "point": {
+      "lat": 37.5817991362279,
+      "lng": 127.009194726219
+    }
+  },
+  {
+    "id": "1568",
+    "expectedName": "두댐이공원 배드민턴장",
+    "expectedAddress": "서울특별시 송파구 송이로31길 1-2",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1568",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 송파구 문정동 2",
+    "point": {
+      "lat": 37.490303023395,
+      "lng": 127.132242086936
+    }
+  },
+  {
+    "id": "1573",
+    "expectedName": "도담어린이공원 배드민턴장",
+    "expectedAddress": "서울특별시 강남구 헌릉로569길 46-13",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1573",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 강남구 세곡동 548",
+    "point": {
+      "lat": 37.4673244453335,
+      "lng": 127.098642189596
+    }
+  },
+  {
+    "id": "1574",
+    "expectedName": "행복어린이공원 배드민턴장",
+    "expectedAddress": "서울특별시 강남구 헌릉로569길 25",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1574",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 강남구 세곡동 546",
+    "point": {
+      "lat": 37.4672653027646,
+      "lng": 127.097163432383
+    }
+  },
+  {
+    "id": "1581",
+    "expectedName": "동작주차근린공원 테니스장",
+    "expectedAddress": "서울특별시 동작구 현충로 지하220",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1581",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 동작구 현충로213 동작주차공원테니스장",
+    "point": {
+      "lat": 37.5036432456951,
+      "lng": 126.97868926115
+    }
+  },
+  {
+    "id": "1583",
+    "expectedName": "양재천근린공원 족구장",
+    "expectedAddress": "서울특별시 서초구 논현로 75-2",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1583",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 서초구 양재동 261-22",
+    "point": {
+      "lat": 37.4761171586196,
+      "lng": 127.04170683757
+    }
+  },
+  {
+    "id": "1653",
+    "expectedName": "송학대 무브 스포츠 파크(송학대공원 다목적구장)",
+    "expectedAddress": "서울특별시 동작구 상도로 지하188",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1653",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울시 동작구 노량진동 325-2 서울시 동작구 노량진동 325-2",
+    "point": {
+      "lat": 37.5088191983272,
+      "lng": 126.944079541083
+    }
+  },
+  {
+    "id": "1670",
+    "expectedName": "송파테니스장",
+    "expectedAddress": "서울특별시 송파구 가락로 153",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1670",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울 송파구 송파동 106-1",
+    "point": {
+      "lat": 37.5041390625777,
+      "lng": 127.112580241352
+    }
+  },
+  {
+    "id": "1677",
+    "expectedName": "송파1동배드민턴장",
+    "expectedAddress": "서울특별시 송파구 송파대로 지하354",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1677",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 송파구 송파동 95-45",
+    "point": {
+      "lat": 37.5032000894683,
+      "lng": 127.110903451126
+    }
+  },
+  {
+    "id": "1678",
+    "expectedName": "잠실7동배드민턴장",
+    "expectedAddress": "서울특별시 송파구 올림픽로4길 69",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1678",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 시설 상세 지도 대표좌표 · 공식 위치 안내: 서울특별시 송파구 잠실동 139 송파구 잠실동 139",
+    "point": {
+      "lat": 37.5036062654985,
+      "lng": 127.074789758052
+    }
   }
 ]
