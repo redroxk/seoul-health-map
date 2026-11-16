@@ -446,5 +446,281 @@
       "lat": 37.5036062654985,
       "lng": 127.074789758052
     }
+  },
+  {
+    "id": "832",
+    "expectedName": "계남테니스장",
+    "expectedAddress": "서울특별시 구로구 고척2동 1-3번지",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=832",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울 구로구 중앙로17길 10",
+    "corroboration": "https://www.guro.go.kr/sports/",
+    "point": {
+      "lat": 37.5094990783773,
+      "lng": 126.857490530807
+    }
+  },
+  {
+    "id": "1593",
+    "expectedName": "광진구 중랑천 파크골프장",
+    "expectedAddress": "서울특별시 광진구 동일로 349",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1593",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울시 광진구 중곡동 485-7",
+    "corroboration": "https://council.gwangjin.go.kr/attach/bbs/lawmaking/1f719a7ee9626b83f701e70a3ef04bcf.pdf",
+    "point": {
+      "lat": 37.5670569009649,
+      "lng": 127.076730082008
+    }
+  },
+  {
+    "id": "1245",
+    "expectedName": "대림체육공원 배드민턴장",
+    "expectedAddress": "서울특별시 영등포구 도신로 1-16",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1245",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울 영등포구 가마산로31길 16 · 공식 표기: 대림운동장 배드민턴장",
+    "point": {
+      "lat": 37.4996702140855,
+      "lng": 126.893996830112
+    }
+  },
+  {
+    "id": "676",
+    "expectedName": "독산근린공원 축구장",
+    "expectedAddress": "서울특별시 금천구 독산1동 1086번지",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=676",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울특별시 금천구 범안로 1096",
+    "officialBoundaryVerified": true,
+    "point": {
+      "lat": 37.4632736059783,
+      "lng": 126.88493439804
+    }
+  },
+  {
+    "id": "1038",
+    "expectedName": "서대문돌산구장",
+    "expectedAddress": "서울특별시 서대문구 홍은1동 10-305",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1038",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울특별시 서대문구 홍은1동 10-305 · 공식 표기: 돌산 축구장",
+    "point": {
+      "lat": 37.603150286341,
+      "lng": 126.946384785646
+    }
+  },
+  {
+    "id": "656",
+    "expectedName": "신도림테니스장",
+    "expectedAddress": "서울특별시 구로구 신도림동 301",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=656",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울 구로구 신도림로19길 116",
+    "point": {
+      "lat": 37.5134856357938,
+      "lng": 126.880277873871
+    }
+  },
+  {
+    "id": "1642",
+    "expectedName": "양평누리체육공원",
+    "expectedAddress": "서울특별시 영등포구 양평로 지하124",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1642",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울특별시 영등포구 양화동 4-1 일대",
+    "point": {
+      "lat": 37.5448882984357,
+      "lng": 126.885899344835
+    }
+  },
+  {
+    "id": "1111",
+    "expectedName": "영롱이억새구장",
+    "expectedAddress": "서울특별시 영등포구 노들로 56",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1111",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울 영등포구 영등포로2길 62 일대 · 공식 표기: 안양천체육시설 축구장",
+    "corroboration": "https://yeyak.seoul.go.kr/web/reservation/selectReservView.do?rsv_svc_id=S181228103256995211",
+    "point": {
+      "lat": 37.5178603462101,
+      "lng": 126.881958243976
+    }
+  },
+  {
+    "id": "1110",
+    "expectedName": "영롱이인라인스케이트장",
+    "expectedAddress": "서울특별시 영등포구 노들로 56",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1110",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울 영등포구 영등포로2길 62 일대 · 공식 표기: 안양천체육시설 인라인스케이트장",
+    "corroboration": "https://sports.seoul.go.kr/main/board/11/3710/board_view.do",
+    "point": {
+      "lat": 37.5178603462101,
+      "lng": 126.881958243976
+    }
+  },
+  {
+    "id": "1236",
+    "expectedName": "오목교 족구장",
+    "expectedAddress": "서울특별시 영등포구 양평동 488",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1236",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울특별시 영등포구 양평동 488 · 공식 표기: 안양천체육시설 족구장",
+    "point": {
+      "lat": 37.5250272295281,
+      "lng": 126.880475392406
+    }
+  },
+  {
+    "id": "888",
+    "expectedName": "응봉근린공원",
+    "expectedAddress": "서울특별시 성동구 행당로 15",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=888",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울 성동구 금호동2가 산 9-3",
+    "point": {
+      "lat": 37.5526743320899,
+      "lng": 127.016780950153
+    }
+  },
+  {
+    "id": "1195",
+    "expectedName": "중랑워터파크",
+    "expectedAddress": "서울특별시 동대문구 장안벚꽃로 214",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1195",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울특별시 중랑구 면목동 중랑천 장안교 상류 둔치 (면목동 727-24) · 공식 표기: 서울중랑워터파크",
+    "corroboration": "https://culture.seoul.go.kr/culture/cultureImage/view.do?menuNo=200017&searchCate=&youtubeId=15631",
+    "point": {
+      "lat": 37.5789927265671,
+      "lng": 127.076471193323
+    }
+  },
+  {
+    "id": "1614",
+    "expectedName": "중랑천 중랑구립 파크골프장",
+    "expectedAddress": "서울특별시 중랑구 동일로157길 75",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1614",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울특별시 중랑구 묵동 361-5 월릉교~이화교사이",
+    "point": {
+      "lat": 37.6089848019364,
+      "lng": 127.071951327882
+    }
+  },
+  {
+    "id": "1693",
+    "expectedName": "중랑천 체육공원 게이트볼장",
+    "expectedAddress": "서울특별시 광진구 동일로 399",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1693",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울시 광진구 중곡동 485-7",
+    "corroboration": "https://council.gwangjin.go.kr/attach/bbs/lawmaking/1f719a7ee9626b83f701e70a3ef04bcf.pdf",
+    "point": {
+      "lat": 37.5671078582065,
+      "lng": 127.076790238683
+    }
+  },
+  {
+    "id": "1690",
+    "expectedName": "중랑천 체육공원 농구장",
+    "expectedAddress": "서울특별시 광진구 동일로 399",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1690",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울시 광진구 중곡동 485-7",
+    "corroboration": "https://council.gwangjin.go.kr/attach/bbs/lawmaking/1f719a7ee9626b83f701e70a3ef04bcf.pdf",
+    "point": {
+      "lat": 37.5671078582065,
+      "lng": 127.076790238683
+    }
+  },
+  {
+    "id": "1691",
+    "expectedName": "중랑천 체육공원 배드민턴장",
+    "expectedAddress": "서울특별시 광진구 동일로 399",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1691",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울시 광진구 중곡동 485-7",
+    "corroboration": "https://council.gwangjin.go.kr/attach/bbs/lawmaking/1f719a7ee9626b83f701e70a3ef04bcf.pdf",
+    "point": {
+      "lat": 37.5671078582065,
+      "lng": 127.076790238683
+    }
+  },
+  {
+    "id": "1692",
+    "expectedName": "중랑천 체육공원 족구장",
+    "expectedAddress": "서울특별시 광진구 동일로 399",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1692",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공원·구역 대표좌표 · 공식 위치 안내: 서울시 광진구 중곡동 485-7",
+    "corroboration": "https://council.gwangjin.go.kr/attach/bbs/lawmaking/1f719a7ee9626b83f701e70a3ef04bcf.pdf",
+    "point": {
+      "lat": 37.5671078582065,
+      "lng": 127.076790238683
+    }
+  },
+  {
+    "id": "1058",
+    "expectedName": "중랑천워터파크",
+    "expectedAddress": "서울특별시 노원구 상계동 770-6",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1058",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울특별시 노원구 상계동 770-6",
+    "point": {
+      "lat": 37.64466228084,
+      "lng": 127.056497353853
+    }
+  },
+  {
+    "id": "1612",
+    "expectedName": "중랑천제5체육공원풋살장",
+    "expectedAddress": "서울특별시 동대문구 한천로 472",
+    "source": "https://sports.seoul.go.kr/main/facilities/facilities_view.do?ft_idx=1612",
+    "verifiedAt": "2026-11-16",
+    "validFrom": "2026-11-16",
+    "validTo": "2027-11-16",
+    "reason": "서울시 생활체육포털 지도 · 공식 시설 위치 · 공식 위치 안내: 서울 동대문구 이문로30길 24 서울 중랑구 중화동 345-2 · 공식 표기: 이문 수변공원(이화교) 풋살장",
+    "point": {
+      "lat": 37.5962844934015,
+      "lng": 127.061504137541
+    }
   }
 ]
