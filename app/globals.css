@@ -72,3 +72,21 @@
   .search-hero { grid-template-columns: minmax(0, 1fr) 110px; }
   .search-panel .search-hero h1 { font-size: clamp(27px, 8.2vw, 34px); }
 }
+
+.find-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.find-runner {
+  display: inline-block;
+  font-size: 21px;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .find-runner { animation: find-runner-stride .55s ease-in-out infinite alternate; }
+  @keyframes find-runner-stride {
+    from { transform: translate(0, 1px) rotate(-7deg); }
+    to { transform: translate(9px, -4px) rotate(5deg); }
+  }
+}
