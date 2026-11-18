@@ -23,7 +23,8 @@ export function evaluate(f:Facility,origin:Point,selected:string[],now:Date,w:We
  if(r.reasons.length)return r;
  // Without a sport filter, facilities outside the sport catalogue remain candidates.
  const spaces=sports.length?sports.map(sport=>({sport,space:f.space==='mixed'?(f.sportSpaces[sport]??(selected.length?'unknown':'mixed')):f.space})):[{sport:null,space:f.space}];
- let available=false,blocked=false,unknown=false;
+ const indoorOnly=f.space==='mixed'&&weatherDecision(w,now)==='blocked';
+ let available=indoorOnly,blocked=false,unknown=false;
  for(const {sport,space} of spaces){
   let usable=space==='indoor';
   if(space==='outdoor'||space==='mixed'){
@@ -36,7 +37,9 @@ export function evaluate(f:Facility,origin:Point,selected:string[],now:Date,w:We
  }
  if(available){
   r.status='recommended';
-  r.reasons=['공개 운영시간·기상 기준 충족 · 예약·임시휴관·일반인 개방 여부 별도 확인'];
+  r.reasons=indoorOnly
+   ?['실내·실외 혼합시설입니다. 현재 악천후로 실내 공간만 이용 가능합니다. 실내 제공 종목·예약·임시휴관 여부는 방문 전 확인해주세요.']
+   :['공개 운영시간·기상 기준 충족 · 예약·임시휴관·일반인 개방 여부 별도 확인'];
  }else if(unknown){
   r.reasons=['실내외 이용 공간 또는 시설 위치 날씨 확인 필요'];
  }else if(blocked){
