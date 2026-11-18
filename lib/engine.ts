@@ -11,6 +11,39 @@ export function parseInterval(raw:string):[number,number]|null {const m=/^(\d{1,
 function intervals(s:Schedule,date:Date):string[]|null {const day=date.toISOString().slice(0,10);if(s.basis==='published'){if(s.conflict||s.publicAccess===false||(s.validFrom&&day<s.validFrom)||(s.validTo&&day>s.validTo))return null;if(day in s.exceptions)return s.exceptions[day];if(s.holidays?.[day]===true)return s.holidayIntervals;if(s.season){const md=day.slice(5),{from,to}=s.season;if(!(from<=to?md>=from&&md<=to:md>=from||md<=to))return [];}return s.published?publishedHours(date.getUTCDay()===0||date.getUTCDay()===6?s.published.weekend:s.published.weekday,date.getUTCDay(),date.getUTCMonth()+1,s.published.extra):s.weekly[String(date.getUTCDay())]??null;}if(day<s.validFrom||day>s.validTo||s.conflict||s.publicAccess!==true)return null;if(day in s.exceptions)return s.exceptions[day];if(!s.holidays||!(day in s.holidays))return null;if(s.holidays[day])return s.holidayIntervals;if(s.season){const md=day.slice(5),{from,to}=s.season;const applies=from<=to?md>=from&&md<=to:md>=from||md<=to;if(!applies)return [];}return s.weekly[String(date.getUTCDay())]??null;}
 export function operating(s:Schedule|null,now:Date):boolean|null {if(!s)return null;const d=kst(now),minute=d.getUTCHours()*60+d.getUTCMinutes();const today=intervals(s,d);if(today===null)return null;const parsed=today.map(parseInterval);if(parsed.some(x=>!x))return null;if(parsed.some(x=>x&&minute>=x[0]&&minute<x[1]))return true;const day=d.toISOString().slice(0,10);if(day in s.exceptions||s.holidays?.[day])return false;const prev=intervals(s,new Date(d.getTime()-86400000));if(prev===null)return null;const ps=prev.map(parseInterval);if(ps.some(x=>!x))return null;return ps.some(x=>x&&x[1]>1440&&minute+1440>=x[0]&&minute+1440<x[1]);}
 export function weatherDecision(w:Weather|null,now:Date):'pass'|'blocked'|'unknown' {if(!w||w.unavailable||!Number.isFinite(Date.parse(w.observedAt))||now.getTime()-Date.parse(w.observedAt)>rules.maxWeatherAgeMs||Date.parse(w.observedAt)>now.getTime()+60000)return 'unknown';if(rules.rainExclusion){if((w.pty!==null&&w.pty>0)||(w.rain!==null&&w.rain>0)||w.rainTrace)return 'blocked';if(w.pty===null||w.rain===null)return 'unknown';}const value=w.thermalBasis==='air'?w.temperature:w.apparent;if(value===null||!Number.isFinite(value))return 'unknown';return value>=rules.heatThreshold||value<=rules.coldThreshold?'blocked':'pass';}
-export function evaluate(f:Facility,origin:Point,selected:string[],now:Date,w:Weather|null):Result {const r:Result={facility:f,distance:validPoint(f.point)?distance(origin,f.point):null,status:'unknown',reasons:[],eligibleSports:[],weather:w};const sports=selected.length?f.sports.filter(s=>selected.includes(s)):f.sports;if(!sports.length)r.reasons.push('종목 확인 필요');if(!f.address.startsWith('서울')||(validPoint(f.point)&&!facilityInSeoul(f)))r.reasons.push('서울 소재 확인 필요');if(!validPoint(f.point))r.reasons.push('시설 좌표 확인 필요');const open=operating(f.schedule,now);if(open===null)r.reasons.push('공개 운영시간 해석 또는 적용 여부 확인 필요');if(open===false){r.status='closed';r.reasons.push('현재 운영시간 아님');return r;}if(r.reasons.length)return r;let blocked=false,unknown=false;for(const sport of sports){const space:Space=f.space==='mixed'?(f.sportSpaces[sport]??'unknown'):f.space;if(space==='indoor')r.eligibleSports.push(sport);else if(space==='outdoor'){const decision=weatherDecision(w,now);if(decision==='pass')r.eligibleSports.push(sport);else if(decision==='blocked')blocked=true;else unknown=true;}else unknown=true;}if(r.eligibleSports.length){r.status='recommended';r.reasons=['공개 운영시간·기상 기준 충족 · 예약·임시휴관·일반인 개방 여부 별도 확인'];}else if(unknown){r.reasons=['종목별 공간 또는 시설 위치 날씨 확인 필요'];}else if(blocked){r.status='weather';r.reasons=[w&&((w.pty!==null&&w.pty>0)||(w.rain!==null&&w.rain>0)||w.rainTrace)?'비·눈 또는 미량 강수 관측으로 야외 비추천':'폭염·한파 기준(33℃ 이상 또는 −12℃ 이하)으로 야외 비추천'];}return r;}
+export function evaluate(f:Facility,origin:Point,selected:string[],now:Date,w:Weather|null):Result {
+ const r:Result={facility:f,distance:validPoint(f.point)?distance(origin,f.point):null,status:'unknown',reasons:[],eligibleSports:[],weather:w};
+ const sports=selected.length?f.sports.filter(s=>selected.includes(s)):f.sports;
+ if(selected.length&&!sports.length)r.reasons.push('선택한 종목 제공 여부 확인 필요');
+ if(!f.address.startsWith('서울')||(validPoint(f.point)&&!facilityInSeoul(f)))r.reasons.push('서울 소재 확인 필요');
+ if(!validPoint(f.point))r.reasons.push('시설 좌표 확인 필요');
+ const open=operating(f.schedule,now);
+ if(open===null)r.reasons.push('공개 운영시간 해석 또는 적용 여부 확인 필요');
+ if(open===false){r.status='closed';r.reasons.push('현재 운영시간 아님');return r;}
+ if(r.reasons.length)return r;
+ // Without a sport filter, facilities outside the sport catalogue remain candidates.
+ const spaces=sports.length?sports.map(sport=>({sport,space:f.space==='mixed'?(f.sportSpaces[sport]??(selected.length?'unknown':'mixed')):f.space})):[{sport:null,space:f.space}];
+ let available=false,blocked=false,unknown=false;
+ for(const {sport,space} of spaces){
+  let usable=space==='indoor';
+  if(space==='outdoor'||space==='mixed'){
+   const decision=weatherDecision(w,now);
+   usable=decision==='pass';
+   if(decision==='blocked'&&space==='outdoor')blocked=true;
+   else if(decision!=='pass')unknown=true;
+  }else if(space==='unknown')unknown=true;
+  if(usable){available=true;if(sport)r.eligibleSports.push(sport);}
+ }
+ if(available){
+  r.status='recommended';
+  r.reasons=['공개 운영시간·기상 기준 충족 · 예약·임시휴관·일반인 개방 여부 별도 확인'];
+ }else if(unknown){
+  r.reasons=['실내외 이용 공간 또는 시설 위치 날씨 확인 필요'];
+ }else if(blocked){
+  r.status='weather';
+  r.reasons=[w&&((w.pty!==null&&w.pty>0)||(w.rain!==null&&w.rain>0)||w.rainTrace)?'비·눈 또는 미량 강수 관측으로 야외 비추천':'폭염·한파 기준(33℃ 이상 또는 −12℃ 이하)으로 야외 비추천'];
+ }
+ return r;
+}
 export function rank(results:Result[]){return results.sort((a,b)=>(a.distance??Infinity)-(b.distance??Infinity)||a.facility.id.localeCompare(b.facility.id));}
 export const formatDistance=(m:number|null)=>m===null?'거리 미확인':m<1000?`${Math.round(m)} m`:`${(m/1000).toFixed(1)} km`;
