@@ -1,3 +1,6 @@
+import {officialSnapshot} from '../lib/official';
+import {operating} from '../lib/engine';
+import {scenarioWeather} from '../lib/weather-scenarios';
 import test from 'node:test';import assert from 'node:assert/strict';
 import {api,gridWeather,resetTestState,type Env} from '../server/api';
 import sample from '../data/evidence/seoul-sample.json';
@@ -12,3 +15,68 @@ test('기상 API 오류 제한 재시도 및 요청 예산',async()=>{resetTestS
 test('서버 호출 제한',async()=>{resetTestState();for(let n=0;n<20;n++)await api(request('address',{query:'x'}),{});assert.equal((await api(request('address',{query:'x'}),{})).status,429)});
 
 test('기상 조회 마감 후에는 외부 호출을 시작하지 않음',async()=>{resetTestState();const old=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw new Error('must not call')};try{assert.equal(await gridWeather(60,127,{KMA_AUTH_KEY:'TEST'},{remaining:80,deadline:Date.now()-1}),null);assert.equal(calls,0)}finally{globalThis.fetch=old}});
+
+
+test('날씨 시연은 실제 시설·현재 운영시간을 유지하고 기상 API를 호출하지 않음',async()=>{
+ resetTestState();
+ const real=officialSnapshot.facilities;
+ const openSchedule={...real[0].schedule!,basis:'published' as const,published:{weekday:'00:00~24:00',weekend:'00:00~24:00',extra:''}};
+ const indoor={...real.find(f=>f.space==='indoor'&&f.point)!,schedule:openSchedule};
+ const outdoor={...real.find(f=>f.space==='outdoor'&&f.point)!,schedule:openSchedule};
+ const mixed={...real.find(f=>f.id==='1414')!,schedule:openSchedule};
+ const closed={...real.find(f=>f.id==='1091')!,schedule:{...openSchedule,published:{weekday:'휴관',weekend:'휴관',extra:''}}};
+ const facilities=[indoor,outdoor,mixed,closed];
+ const entry=JSON.stringify({at:Date.now(),value:{facilities,report:officialSnapshot.report,syncedAt:new Date().toISOString()}});
+ const env:Env={SEOUL_API_KEY:'TEST',KMA_AUTH_KEY:'TEST',HEALTH_CACHE:{get:async key=>key.startsWith('facilities/')?{text:async()=>entry}:null,put:async()=>{}}};
+ const original=globalThis.fetch;
+ let calls=0;
+ globalThis.fetch=async()=>{calls++;throw Error('unexpected upstream request');};
+ try{
+  for(const weatherScenario of ['clear','heat','rain','cold']){
+   const response=await api(request('search',{...searchBody,weatherScenario}),env);
+   assert.equal(response.status,200);
+   const data=await response.json();
+   assert.equal(data.weatherScenario,weatherScenario);
+   assert.equal(data.stale,false);
+   assert.equal(data.partial,false);
+   assert.equal(data.checkedGrids,0);
+   assert.equal(data.results.length,4);
+   for(const result of data.results){
+    assert.deepEqual(result.facility,facilities.find(f=>f.id===result.facility.id));
+    assert.equal(result.weather.synthetic,true);
+    assert.equal(result.facility.synthetic,undefined);
+    assert.ok(Math.abs(Date.parse(data.evaluatedAt)-Date.now())<10000);
+    assert.equal(result.weather.observedAt,data.evaluatedAt);
+   }
+   const byId=new Map(data.results.map((r:any)=>[r.facility.id,r] as const));
+   assert.equal((byId.get(indoor.id) as any).status,'recommended');
+   assert.equal((byId.get(outdoor.id) as any).status,weatherScenario==='clear'?'recommended':'weather');
+   assert.equal((byId.get(mixed.id) as any).status,'recommended');
+   assert.equal((byId.get(closed.id) as any).status,'closed');
+   assert.equal(operating(closed.schedule,new Date(data.evaluatedAt)),false);
+  }
+  assert.equal(calls,0);
+  const filtered=await (await api(request('search',{...searchBody,sports:outdoor.sports,weatherScenario:'rain'}),env)).json();
+  assert.ok(filtered.results.every((r:any)=>r.facility.sports.some((s:string)=>outdoor.sports.includes(s))));
+  const live=await (await api(request('search',searchBody),{...env,KMA_AUTH_KEY:undefined})).json();
+  assert.ok(live.results.every((r:any)=>r.weather===null));
+  assert.equal(live.weatherScenario,undefined);
+  assert.equal((await api(request('search',{...searchBody,weatherScenario:'invalid'}),env)).status,400);
+  assert.equal((await api(request('search',{...searchBody,weatherScenario:{temperature:99}}),env)).status,400);
+ }finally{globalThis.fetch=original;resetTestState();}
+});
+
+test('시연 날씨는 현재 월 산식과 현재 시각을 적용',()=>{
+ for(const at of ['2026-08-12T10:00:00+09:00','2026-11-19T10:00:00+09:00']){
+  const now=new Date(at);
+  for(const scenario of ['clear','heat','rain','cold'] as const){
+   const weather=scenarioWeather(scenario,now);
+   assert.equal(weather.synthetic,true);
+   assert.equal(weather.observedAt,now.toISOString());
+   assert.ok(weather.windSpeed!==null);
+   assert.match(weather.formula,/시연 설정/);
+   if(at.includes('-08-'))assert.equal(weather.thermalBasis,'summer');
+   else assert.equal(weather.thermalBasis,scenario==='cold'?'winter':'air');
+  }
+ }
+});
