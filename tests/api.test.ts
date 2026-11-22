@@ -32,7 +32,7 @@ test('날씨 시연은 실제 시설·현재 운영시간을 유지하고 기상
  let calls=0;
  globalThis.fetch=async()=>{calls++;throw Error('unexpected upstream request');};
  try{
-  for(const weatherScenario of ['clear','heat','rain','cold']){
+  for(const weatherScenario of ['clear','heat','rain','cold','dust','uv']){
    const response=await api(request('search',{...searchBody,weatherScenario}),env);
    assert.equal(response.status,200);
    const data=await response.json();
@@ -59,7 +59,7 @@ test('날씨 시연은 실제 시설·현재 운영시간을 유지하고 기상
   const filtered=await (await api(request('search',{...searchBody,sports:outdoor.sports,weatherScenario:'rain'}),env)).json();
   assert.ok(filtered.results.every((r:any)=>r.facility.sports.some((s:string)=>outdoor.sports.includes(s))));
   const live=await (await api(request('search',searchBody),{...env,KMA_AUTH_KEY:undefined})).json();
-  assert.ok(live.results.every((r:any)=>r.weather===null));
+  assert.ok(live.results.every((r:any)=>!r.weather?.synthetic&&r.weather?.temperature===null));
   assert.equal(live.weatherScenario,undefined);
   assert.equal((await api(request('search',{...searchBody,weatherScenario:'invalid'}),env)).status,400);
   assert.equal((await api(request('search',{...searchBody,weatherScenario:{temperature:99}}),env)).status,400);

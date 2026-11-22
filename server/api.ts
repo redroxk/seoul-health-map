@@ -1,3 +1,4 @@
+import {parseAirQuality,parseUv,districtFor} from '../lib/environment';
 import {isWeatherScenario,scenarioWeather} from '../lib/weather-scenarios';
 import {addresses,AddressError,resetAddressState} from './address';
 import seoulConfig from '../config/seoul-api.json';
@@ -7,7 +8,7 @@ import {inSeoul,toGrid,facilityInSeoul} from '../lib/geo';
 import {evaluate,rank,validPoint} from '../lib/engine';
 import {parseWeather,cycles} from '../lib/weather';
 import rules from '../config/rules.json';
-import type {Facility,Point,Weather} from '../lib/model';
+import type {Facility,Point,Weather,EnvironmentReading} from '../lib/model';
 type Bucket={get(key:string):Promise<{text():Promise<string>}|null>;put(key:string,value:string):Promise<unknown>};
 export type Env={PHOTON_URL?:string;OSM_TILE_URL?:string;KMA_AUTH_KEY?:string;SEOUL_API_KEY?:string;SEOUL_SERVICE_NAME?:string;SEOUL_FIELD_MAP?:string;SEOUL_SCHEMA_VERIFIED?:string;CSV_ID_SYSTEM_VERIFIED?:string;HEALTH_CACHE?:Bucket};
 const memory=new Map<string,{value:unknown;at:number}>(),pending=new Map<string,Promise<unknown>>();
@@ -37,6 +38,36 @@ async function synchronize(env:Env):Promise<Sync>{
 }
 async function facilities(env:Env){if(!env.SEOUL_API_KEY)return {...officialSnapshot,facilities:officialSnapshot.facilities.filter(f=>f.address.startsWith('서울')),syncedAt:snapshotTime,stale:true,error:'서울시 API 키 미설정 · 공식 저장본으로 검색합니다. 현재 운영 여부는 확인 필요합니다.'};const cached=await read<Sync>('facilities/live/v7-locations',env);if(cached&&Date.now()-cached.at<rules.facilityTtlMs)return {...cached.value,stale:false,error:null};try{const value=await single('facility-sync',()=>synchronize(env));await write('facilities/live/v7-locations',value,env);return {...value,stale:false,error:null};}catch(e){if(cached)return {...cached.value,stale:true,error:(e as Error).message};throw e;}}
 export async function gridWeather(nx:number,ny:number,env:Env,budget?:{remaining:number;deadline?:number}):Promise<Weather|null>{if(!env.KMA_AUTH_KEY||(budget?.deadline!==undefined&&Date.now()>=budget.deadline))return null;const requestedCycles=cycles(new Date()),latest=requestedCycles[0];const key=`weather/ten-minute-v3/${nx}/${ny}/${latest.date}/${latest.time}`,cached=await read<Weather>(key,env);if(cached&&Date.now()-cached.at<rules.weatherTtlMs)return cached.value;return single(key,async()=>{for(const cycle of requestedCycles){try{const url=new URL('https://apihub.kma.go.kr/api/typ02/openApi/VilageFcstInfoService_2.0/getUltraSrtNcst');Object.entries({authKey:env.KMA_AUTH_KEY!,pageNo:'1',numOfRows:'100',dataType:'JSON',base_date:cycle.date,base_time:cycle.time,nx:String(nx),ny:String(ny)}).forEach(([k,v])=>url.searchParams.set(k,v));const value=parseWeather(await fetchJson(url,undefined,budget));await write(key,value,env);return value;}catch{/* Limited previous-cycle fallback; no generated weather. */}}return cached?{...cached.value,unavailable:true}:null;});}
+export async function environmentData(env:Env):Promise<{air:Record<string,EnvironmentReading>;uv:EnvironmentReading|null}> {
+ const air=single('environment-air',async()=>{
+  const key='environment/pm10/v1',cached=await read<Record<string,EnvironmentReading>>(key,env);
+  if(cached&&Date.now()-cached.at<rules.weatherTtlMs)return cached.value;
+  if(!env.SEOUL_API_KEY)return {};
+  try{
+   const target='http://openapi.seoul.go.kr:8088/'+encodeURIComponent(env.SEOUL_API_KEY)+'/json/RealtimeCityAir/1/25/';
+   const url=new URL('https://data.seoul.go.kr/dataList/getOpenApiSample.do');url.searchParams.set('url',target);
+   const value=parseAirQuality(await fetchJson(url));
+   if(!Object.keys(value).length)throw Error('미세먼지 자료 없음');
+   await write(key,value,env);return value;
+  }catch{return cached?.value??{};}
+ });
+ const ultraviolet=single('environment-uv',async()=>{
+  const key='environment/uv/v1',cached=await read<EnvironmentReading>(key,env);
+  if(cached&&Date.now()-cached.at<rules.weatherTtlMs)return cached.value;
+  if(!env.KMA_AUTH_KEY)return null;
+  try{
+   const url=new URL('https://apihub.kma.go.kr/api/typ01/url/kma_sfctm_uv.php');
+   Object.entries({stn:'108',help:'0',authKey:env.KMA_AUTH_KEY}).forEach(([k,v])=>url.searchParams.set(k,v));
+   const response=await fetch(url,{signal:AbortSignal.timeout(rules.requestTimeoutMs)});
+   if(!response.ok)throw Error('자외선 조회 실패');
+   const value=parseUv(await response.text());
+   if(!value)throw Error('자외선 자료 없음');
+   await write(key,value,env);return value;
+  }catch{return cached?.value??null;}
+ });
+ const [measurements,uv]=await Promise.all([air,ultraviolet]);
+ return {air:measurements,uv};
+}
 const rate=new Map<string,{start:number;count:number}>();
 export async function api(request:Request,env:Env):Promise<Response>{const url=new URL(request.url);if(!url.pathname.startsWith('/api/'))return json({error:'Not found'},404);try{if(url.pathname==='/api/config')return json({mapProvider:'OpenStreetMap',addressProvider:'Photon',tileUrl:env.OSM_TILE_URL||'https://tile.openstreetmap.org/{z}/{x}/{y}.png',weatherReady:!!env.KMA_AUTH_KEY,facilityReady:!!env.SEOUL_API_KEY,persistentCache:!!env.HEALTH_CACHE,formula:'KMA seasonal summer/winter',heatThreshold:rules.heatThreshold,coldThreshold:rules.coldThreshold,historicalCount:snapshot.length});if(url.pathname==='/api/snapshot')return json({facilities:officialSnapshot.facilities.filter(f=>f.address.startsWith('서울')),source:'공식 Sheet 저장본 · 실시간 아님',syncedAt:snapshotTime,report:officialSnapshot.report});if(request.method!=='POST')return json({error:'POST required'},405);const origin=request.headers.get('origin');if(origin&&origin!==url.origin)return json({error:'다른 출처 요청은 허용되지 않습니다'},403);const identity=request.headers.get('oai-authenticated-user-id')||'local';const entry=rate.get(identity);if(!entry||Date.now()-entry.start>60000)rate.set(identity,{start:Date.now(),count:1});else if(++entry.count>20)return json({error:'요청이 많습니다. 잠시 후 다시 시도하세요.'},429);const body=await request.text();if(body.length>4096)return json({error:'요청 크기 초과'},413);const data=JSON.parse(body||'{}');if(url.pathname==='/api/address'){if(typeof data.query!=='string'||data.query.trim().length<2||data.query.length>150)return json({error:'주소를 2~150자로 입력하세요'},400);return json({results:await addresses(data.query.trim(),env)});}if(url.pathname==='/api/search'){
  if(!validPoint(data.origin)||!Array.isArray(data.sports)||data.sports.some((s:unknown)=>typeof s!=='string')||data.sports.length>20)return json({error:'위치와 종목 입력을 확인하세요'},400);
@@ -51,9 +82,10 @@ export async function api(request:Request,env:Env):Promise<Response>{const url=n
  const grids=[...new Map(candidates.filter(f=>f.point).map(f=>{const g=toGrid(f.point!);return [g.nx+'/'+g.ny,g] as const;})).entries()];
  const limited=grids.slice(0,rules.maxWeatherCallsPerSearch);
  const budget={remaining:rules.maxWeatherCallsPerSearch,deadline:Date.now()+20000};
- const weather=new Map(await mapLimit(limited,async([key,g])=>[key,await gridWeather(g.nx,g.ny,env,budget)] as const));
+ const [gridResults,environment]=await Promise.all([mapLimit(limited,async([key,g])=>[key,await gridWeather(g.nx,g.ny,env,budget)] as const),environmentData(env)]);
+ const weather=new Map(gridResults);
  const evaluatedAt=new Date();
- const results=rank(candidates.map(f=>{const g=f.point?toGrid(f.point):null;return evaluate(f,data.origin,data.sports,evaluatedAt,g?weather.get(g.nx+'/'+g.ny)??null:null);}));
+ const results=rank(candidates.map(f=>{const g=f.point?toGrid(f.point):null;const observed=g?weather.get(g.nx+'/'+g.ny):null;const combined:Weather={...(observed??{temperature:null,humidity:null,apparent:null,pty:null,rain:null,observedAt:evaluatedAt.toISOString(),receivedAt:evaluatedAt.toISOString(),synthetic:false,formula:'기상 관측자료 확인 필요'}),environment:{pm10:environment.air[districtFor(f)]??null,uv:environment.uv}};return evaluate(f,data.origin,data.sports,evaluatedAt,combined);}));
  return json({results,syncedAt:synced.syncedAt,stale:synced.stale,error:synced.error,partial:[...weather.values()].filter(w=>w&&!w.unavailable).length<grids.length,checkedGrids:[...weather.values()].filter(w=>w&&!w.unavailable).length,totalGrids:grids.length,report:synced.report,originOutside:!inSeoul(data.origin),evaluatedAt:evaluatedAt.toISOString()});
  }return json({error:'Not found'},404);}catch(e){const message=e instanceof Error?e.message:'요청 처리 실패';// Only controlled messages leave this layer; never serialize upstream bodies or URLs.
 return json({error:/[가-힣]/.test(message)&&!message.includes('http')?message:'요청 처리 실패 · 외부 연결 또는 입력을 확인하세요'},e instanceof AddressError?e.status:503);}}
