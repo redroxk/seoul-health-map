@@ -144,3 +144,26 @@
     to { transform: translate(9px, -4px) rotate(5deg); }
   }
 }
+
+.weather-advice {
+ margin-top: 20px;
+ padding: 16px;
+ border: 1px solid #e8c6a4;
+ border-radius: 20px;
+ background: #fff8ee;
+ color: #442d17;
+ overflow-wrap: anywhere;
+ word-break: keep-all;
+}
+.weather-advice-heading { display: flex; align-items: center; gap: 8px; }
+.weather-advice-heading h3 { margin: 0; font-size: 1rem; line-height: 1.5; }
+.weather-advice .weather-advice-scope { margin: 6px 0 0; font-size: .875rem; color: #74563b; }
+.weather-advice-item { padding-top: 14px; }
+.weather-advice-item + .weather-advice-item { margin-top: 14px; border-top: 1px solid #e8d8c6; }
+.weather-advice-item h4 { margin: 0 0 6px; font-size: .9375rem; line-height: 1.5; }
+.weather-advice p { margin: 0 0 8px; font-size: .9375rem; line-height: 1.65; }
+.weather-advice details { font-size: .875rem; line-height: 1.6; }
+.weather-advice summary { cursor: pointer; min-height: 36px; padding: 6px 0; font-weight: 600; }
+.weather-advice a { color: #364ba0; text-decoration: underline; text-underline-offset: 3px; }
+.weather-advice .weather-advice-footnote { margin-top: 8px; font-size: .875rem; color: #74563b; }
+.weather-advice summary:focus-visible, .weather-advice a:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
